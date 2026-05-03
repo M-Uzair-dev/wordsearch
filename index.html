@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Search Adventure!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+<div class="ground"></div>
+
+<!-- Win overlay -->
+<div class="celebration" id="celebration">
+  <div class="win-card">
+    <div style="font-size:3.5rem;margin-bottom:6px;">🎉</div>
+    <h2>You Win!</h2>
+    <p>Amazing! You found all the words!<br>You're a Word Search Champion!</p>
+    <button class="again-btn" onclick="initGame()">Play Again!</button>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- Title -->
+  <div class="title-badge">
+    <h1>Word Search!</h1>
+    <div class="sub">Find all the hidden words!</div>
+  </div>
+
+  <!-- Score row -->
+  <div class="score-row">
+    <div class="pill">Found: <span class="val green"><span id="found-count">0</span>/<span id="total-count">0</span></span></div>
+    <div class="pill">Time: <span class="val orange" id="timer-count">0:00</span></div>
+    <div class="pill">Hints: <span class="val pink" id="hints-count">3</span></div>
+  </div>
+
+  <!-- Game area -->
+  <div class="game-area">
+
+    <!-- Grid card -->
+    <div class="grid-card">
+      <div id="word-grid">
+        <svg id="lines-svg"></svg>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="right-panel">
+
+      <div class="sel-bar">
+        <span class="lbl">Selecting:</span>
+        <span class="word" id="sel-word">—</span>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-top">Progress <span id="prog-text">0%</span></div>
+        <div class="prog-bg"><div class="prog-fill" id="prog-fill"></div></div>
+      </div>
+
+      <div class="words-card">
+        <div class="words-title">Find These Words</div>
+        <div class="word-list" id="word-list"></div>
+      </div>
+
+      <button class="hint-btn" id="hint-btn" onclick="useHint()">Use a Hint!</button>
+
+    </div>
+  </div>
+</div>
+
+<!-- Load order matters: each file depends on the ones above it -->
+<script src="config.js"></script>     <!-- constants: ROWS, COLS, WORDS, DIRS -->
+<script src="grid.js"></script>       <!-- buildGrid, renderGrid, renderWordList -->
+<script src="selection.js"></script>  <!-- highlight, checkSelection, input events -->
+<script src="game.js"></script>       <!-- markFound, showWin -->
+<script src="timer.js"></script>      <!-- startTimer -->
+<script src="hints.js"></script>      <!-- useHint -->
+<script src="main.js"></script>       <!-- initGame + first call -->
+</body>
+</html>
